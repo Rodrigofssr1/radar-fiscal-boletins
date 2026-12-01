@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RADAR TRIBUTÁRIO, FISCAL E TRABALHISTA — 17/11/2026</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Tributário, Fiscal e Trabalhista — 30/11/2026</title>
   <style>
     :root {
       --bg: #F4F1EA;
@@ -14,6 +14,9 @@
       --amber: #D97706;
       --text: #1E293B;
       --muted: #475569;
+      --soft-bg: #F8FAFC;
+      --impact-bg: #FEF7EC;
+      --impact-border: #D97706;
     }
 
     * {
@@ -26,9 +29,9 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-variant-numeric: tabular-nums;
       line-height: 1.55;
-      padding: 28px 18px 42px;
+      font-size: 14px;
+      padding: 24px 16px 40px;
     }
 
     .container {
@@ -36,12 +39,17 @@
       margin: 0 auto;
     }
 
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cabeçalho */
     .masthead {
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 5px solid var(--navy);
-      padding: 24px 28px 20px;
-      margin-bottom: 16px;
+      padding: 22px 26px 18px;
+      margin-bottom: 14px;
     }
 
     .masthead-top {
@@ -49,69 +57,73 @@
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--muted);
-      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .masthead h1 {
+    .masthead-top strong {
+      color: var(--wine);
+    }
+
+    h1.brand {
       font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1.18;
       color: var(--navy);
-      font-size: 30px;
-      line-height: 1.15;
       letter-spacing: -0.01em;
       margin-bottom: 6px;
     }
 
-    .masthead-sub {
+    .subtitle {
+      font-size: 13.5px;
       color: var(--muted);
-      font-size: 14px;
     }
 
+    /* Faixa de Prazos */
     .deadlines-bar {
       background: var(--navy);
       color: #F8FAFC;
       padding: 12px 20px;
-      margin-bottom: 20px;
-      border-radius: 4px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 10px 22px;
-      font-size: 13px;
+      align-items: center;
+      font-size: 12.5px;
     }
 
-    .deadlines-label {
-      background: var(--amber);
-      color: #111827;
+    .deadlines-title {
+      background: var(--wine);
+      color: #FFFFFF;
       font-weight: 700;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 11px;
     }
 
     .deadline-item strong {
-      color: #FDE68A;
+      color: #FBBF24;
     }
 
+    /* Manchete Principal (Hero) */
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 6px solid var(--wine);
-      padding: 24px 28px;
-      margin-bottom: 22px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
     }
 
     .hero-kicker {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -125,74 +137,77 @@
 
     .hero h2 {
       font-family: Georgia, "Times New Roman", serif;
-      color: var(--navy);
-      font-size: 24px;
+      font-size: 23px;
       line-height: 1.25;
+      color: var(--navy);
       margin-bottom: 10px;
     }
 
     .hero p {
-      font-size: 15px;
+      color: var(--text);
       margin-bottom: 12px;
     }
 
+    /* Badges Jurídicas */
     .badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 3px;
+      text-transform: uppercase;
       vertical-align: middle;
     }
 
     .badge-vigor {
       background: #DCFCE7;
       color: #166534;
-      border: 1px solid #BBF7D0;
+      border: 1px solid #86EFAC;
     }
 
     .badge-mp {
       background: #FEF3C7;
       color: #92400E;
-      border: 1px solid #FDE68A;
+      border: 1px solid #FCD34D;
     }
 
     .badge-pl {
-      background: #E0F2FE;
-      color: #075985;
-      border: 1px solid #BAE6FD;
+      background: #E0E7FF;
+      color: #1E40AF;
+      border: 1px solid #A5B4FC;
     }
 
     .badge-judicial {
       background: #FEE2E2;
-      color: var(--wine);
-      border: 1px solid #FECACA;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
     }
 
+    /* Box de Impacto */
     .impact-box {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-left: 4px solid var(--amber);
-      padding: 10px 14px;
-      margin-top: 10px;
-      font-size: 13.5px;
+      background: var(--impact-bg);
+      border-left: 3px solid var(--impact-border);
+      padding: 10px 13px;
+      margin-top: 8px;
+      font-size: 13px;
     }
 
     .impact-box-title {
       font-weight: 700;
       color: #92400E;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       margin-bottom: 3px;
     }
 
+    /* Grid 2 Colunas */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .pillar-card {
@@ -201,7 +216,7 @@
       padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .pillar-header {
@@ -213,90 +228,113 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--wine);
     }
 
     .pillar-header h3 {
       font-family: Georgia, "Times New Roman", serif;
+      font-size: 17.5px;
       color: var(--navy);
-      font-size: 18px;
       line-height: 1.25;
       margin-top: 2px;
     }
 
-    .item {
-      padding-bottom: 14px;
+    .news-item {
       border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
     }
 
-    .item:last-child {
+    .news-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .item-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15.5px;
+    .news-title {
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 6px;
-      line-height: 1.3;
+      font-size: 14.5px;
+      margin-bottom: 5px;
+      line-height: 1.35;
     }
 
-    .item p {
+    .news-item p {
       font-size: 13.5px;
       color: var(--text);
     }
 
+    /* Tabela Resumo */
+    .agenda-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
+    .agenda-table th,
+    .agenda-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .agenda-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Rodapé Estratégico */
     .checklist-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 4px solid var(--navy);
-      padding: 22px 26px;
+      padding: 20px 24px;
     }
 
     .checklist-card h3 {
       font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
       color: var(--navy);
-      font-size: 19px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .checklist-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 22px;
-      font-size: 13.5px;
+      gap: 10px 20px;
       list-style: none;
     }
 
     .checklist-grid li {
-      padding-left: 20px;
       position: relative;
+      padding-left: 20px;
+      font-size: 13.5px;
     }
 
     .checklist-grid li::before {
-      content: "▪";
-      color: var(--wine);
-      font-weight: 700;
+      content: "■";
       position: absolute;
-      left: 4px;
+      left: 0;
+      top: 0;
+      color: var(--wine);
+      font-size: 11px;
     }
 
     .footer-meta {
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
     }
 
     @media (max-width: 780px) {
-      .grid, .checklist-grid {
+      .grid,
+      .checklist-grid {
         grid-template-columns: 1fr;
       }
-      .masthead h1 {
-        font-size: 24px;
+      h1.brand {
+        font-size: 22px;
       }
     }
 
@@ -305,7 +343,7 @@
         background: #FFFFFF;
         padding: 0;
       }
-      .pillar-card, .hero, .checklist-card, .masthead {
+      .pillar-card, .hero, .checklist-card {
         break-inside: avoid;
       }
     }
@@ -313,155 +351,220 @@
 </head>
 <body>
   <div class="container">
+    <!-- Cabeçalho -->
     <header class="masthead">
       <div class="masthead-top">
-        <span>Edição Diária • 17 de Novembro de 2026</span>
-        <span>Fontes: RFB • DOU • MTE • Congresso • STF/TST • CONFAZ</span>
+        <span><strong>Edição Diária</strong> • Boletim Executivo Nº <span class="num">2026-11-30</span></span>
+        <span class="num">Segunda-feira, 30 de novembro de 2026</span>
       </div>
-      <h1>RADAR TRIBUTÁRIO, FISCAL E TRABALHISTA</h1>
-      <p class="masthead-sub">Monitoramento regulatório executivo para indústria, comércio, serviços e pessoa física.</p>
+      <h1 class="brand">RADAR TRIBUTÁRIO, FISCAL E TRABALHISTA</h1>
+      <p class="subtitle">Monitoramento regulatório oficial (RFB, DOU, MTE, CONFAZ, Congresso, STF/STJ/TST) traduzido para decisões de caixa, folha e operação.</p>
     </header>
 
-    <div class="deadlines-bar">
-      <span class="deadlines-label">Prazos Próximos</span>
-      <span class="deadline-item"><strong>19/11:</strong> Folha/INSS, CPRB, IRRF e Simples Doméstico</span>
-      <span class="deadline-item"><strong>20/11:</strong> DIRBI</span>
-      <span class="deadline-item"><strong>23/11:</strong> PGDAS-D (Simples)</span>
-      <span class="deadline-item"><strong>30/11:</strong> DCTFWeb, IRPJ/CSLL, Carnê-Leão e DeCripto</span>
-    </div>
-
-    <section class="hero">
-      <div class="hero-kicker">
-        <span>Manchete Principal</span>
-        <span class="badge badge-vigor">[EM VIGOR]</span>
-      </div>
-      <h2>Portaria RFB nº 745/2026 institui transparência ativa de benefícios fiscais por CNPJ</h2>
-      <p>Publicada em edição extra do DOU e repercutida nesta semana, a <strong>Portaria RFB nº 745/2026</strong> regulamenta a divulgação pública detalhada por CNPJ (razão social, CNAE, valores e períodos) de incentivos, renúncias e regimes especiais como REIDI, REPES, PADIS, PERSE e PAT, cobrindo dados desde 2015 com base nas declarações da <strong>DIRBI</strong> e governança de subcomissão executiva.</p>
-      <div class="impact-box">
-        <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-        Qualquer erro na <strong>DIRBI</strong> (cujo próximo vencimento é <strong>20/11</strong>) ficará exposto em painel público por CNPJ. Empresas com benefícios fiscais precisam conciliar apuração e DIRBI antes do envio para evitar exposição de inconsistências e malha fiscal.
-      </div>
+    <!-- Faixa de Prazos -->
+    <section class="deadlines-bar num" aria-label="Prazos críticos">
+      <span class="deadlines-title">Prazos Críticos</span>
+      <span class="deadline-item"><strong>HOJE (30/11):</strong> DCTFWeb, DME, DOI, DeCripto, Carnê-Leão, Ganho de Capital e 1ª parcela do 13º (CLT)</span>
+      <span class="deadline-item"><strong>01/12:</strong> Novo PMPF de combustíveis (CONFAZ)</span>
+      <span class="deadline-item"><strong>09/12:</strong> Fim Consulta Pública IRPF Mínimo/Dividendos</span>
+      <span class="deadline-item"><strong>16/12:</strong> Início transição jornada 42h (EC 141/2026)</span>
     </section>
 
-    <div class="grid">
+    <!-- Manchete Principal (Hero) -->
+    <article class="hero">
+      <div class="hero-kicker">
+        <span>Destaque Regulatório do Dia</span>
+        <span class="badge badge-vigor">[EM VIGOR]</span>
+      </div>
+      <h2>Receita Federal publica hoje "CNPJ Técnico" (Natureza 413-8) para Pessoas Físicas na CBS e no IBS</h2>
+      <p>
+        Publicado no Diário Oficial da União desta segunda-feira (<strong class="num">30/11/2026</strong>), o <strong>Ato Declaratório Executivo COCAD nº 96/2026</strong> criou a natureza jurídica <strong>413-8</strong> (<em>Pessoas físicas contribuintes da CBS e do IBS</em>) e liberou o sistema <strong>Coletor PFAE</strong> para inscrição imediata. A medida antecipa a identificação cadastral de autônomos, profissionais liberais, prestadores de serviços, importadores e pessoas físicas com operações imobiliárias alcançadas pela Reforma Tributária a partir de janeiro de 2027.
+      </p>
+      <div class="impact-box">
+        <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
+        Empresas que contratam profissionais liberais, locadores ou prestadores PF devem mapear quem passará a operar com inscrição no Coletor PFAE para evitar falhas de emissão fiscal e retenções em 2027. Não altera o enquadramento de pessoa física comum fora das hipóteses da LC nº 214/2025.
+      </div>
+    </article>
+
+    <!-- Grid 2 Colunas (4 Pilares) -->
+    <main class="grid">
       <!-- Pilar 1 -->
-      <article class="pillar-card">
+      <section class="pillar-card">
         <div class="pillar-header">
           <div class="pillar-num">Pilar 1</div>
           <h3>Tributos sobre Produtos, Serviços e Empresas</h3>
         </div>
 
-        <div class="item">
-          <div class="item-title">Reforma Tributária: Apuração Assistida e Calculadora Aberta (Portaria Cotec nº 342) <span class="badge badge-vigor">[EM VIGOR]</span></div>
-          <p>Em audiência no Senado em 17/11, a Receita Federal detalhou a liberação gradual da <strong>apuração assistida</strong> (declaração pré-preenchida para empresas) e disponibilizou no GitHub o código-fonte da Calculadora de Tributos da CBS.</p>
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> Condomínios e NF-e na Reforma Tributária (Nota RFB/CGIBS de 30/11)
+          </div>
+          <p>
+            A Receita Federal e o CGIBS esclareceram hoje que condomínios edilícios não terão obrigação geral de emitir documentos fiscais para IBS/CBS. A exigência vale apenas para quem optar pelo regime regular ou tiver receitas não condominiais superiores a <span class="num">20%</span> do total arrecadado (LC nº 214/2025).
+          </p>
           <div class="impact-box">
             <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Equipes de TI e fiscal já podem incorporar a lógica oficial da CBS nos ERPs, reduzindo divergências de cálculo e risco de glosa de créditos na virada da transição.
+            Administradoras e empresas em condomínios comerciais reduzem risco de parametrização desnecessária de ERP, devendo segregar apenas receitas extras (locação de espaços, antenas, publicidade).
           </div>
         </div>
 
-        <div class="item">
-          <div class="item-title">CONFAZ / ICMS-ST: Revisão de protocolos interestaduais <span class="badge badge-vigor">[EM VIGOR]</span></div>
-          <p>Sem novos protocolos nacionais publicados em 17/11/2026; segue em curso a adaptação aos pacotes recentes do CONFAZ (Despacho nº 43/2026 — Protocolos ICMS nº 90 a 123/2026), com revogação de acordos de ST envolvendo São Paulo e ajustes de bebidas em Alagoas.</p>
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> CONFAZ: Novo PMPF de Combustíveis em 01/12 e Convênios ICMS nº 132 e 133/2026
+          </div>
+          <p>
+            Entra em vigor amanhã (<span class="num">01/12/2026</span>) a atualização do PMPF de referência para ICMS sobre combustíveis (QAV, etanol hidratado e GNV). No CONFAZ, os Convênios ICMS nº <span class="num">132/2026</span> e <span class="num">133/2026</span> preservaram condicionantes e prorrogaram até <span class="num">31/12/2027</span> a vigência de <span class="num">26</span> convênios de benefícios fiscais estaduais.
+          </p>
           <div class="impact-box">
             <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Indústrias e distribuidoras devem revisar o cadastro de NCM/CEST no faturamento interestadual para não reter ICMS-ST indevidamente em protocolos já revogados.
+            Impacto direto no custo de frete e logística a partir de amanhã; indústrias e distribuidoras ganham previsibilidade de benefícios estaduais na transição de PIS/Cofins/IPI.
           </div>
         </div>
-      </article>
+
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-mp">[MEDIDA PROVISÓRIA]</span> Congresso articula comissão da MP nº 1.399/2026 (Imposto Seletivo)
+          </div>
+          <p>
+            No pré-recesso de dezembro, lideranças negociam a instalação da comissão mista da MP nº <span class="num">1.399/2026</span> (Imposto Seletivo, sem crédito B2B a partir de <span class="num">02/02/2027</span>) e diretrizes da alíquota de referência da CBS.
+          </p>
+        </div>
+      </section>
 
       <!-- Pilar 2 -->
-      <article class="pillar-card">
+      <section class="pillar-card">
         <div class="pillar-header">
           <div class="pillar-num">Pilar 2</div>
           <h3>Obrigações Acessórias &amp; Receita Federal</h3>
         </div>
 
-        <div class="item">
-          <div class="item-title">DIRBI em foco até 20/11 e atos ordinários do DOU de 17/11 <span class="badge badge-vigor">[EM VIGOR]</span></div>
-          <p>O DOU de 17/11 trouxe atos rotineiros de habilitação OEA e despachantes. No calendário da semana, a entrega da <strong>DIRBI</strong> vence em <strong>20/11</strong> e alimenta diretamente a nova base pública da Portaria RFB nº 745/2026.</p>
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> Fechamento de Hoje (30/11) e Agenda de Dezembro (ADE CORAT nº 95/2026)
+          </div>
+          <p>
+            Termina <strong>hoje (<span class="num">30/11/2026</span>)</strong> o prazo para transmissão de <strong>DCTFWeb</strong>, <strong>DME</strong>, <strong>DOI</strong> e <strong>DeCripto</strong> (competência outubro/2026), além de quotas/estimativas de IRPJ/CSLL e janela final de cancelamento da opção de regime híbrido no Simples para 2027.
+          </p>
+          <table class="agenda-table num">
+            <thead>
+              <tr>
+                <th>Obrigação / Tributo</th>
+                <th>Prazo</th>
+                <th>Destaque</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DCTFWeb, DME, DOI, DeCripto</td>
+                <td>30/11/2026</td>
+                <td>Vence hoje (competência 10/2026)</td>
+              </tr>
+              <tr>
+                <td>Agenda Dezembro (ADE CORAT 95)</td>
+                <td>10 a 31/12</td>
+                <td>11 entregas + DCTFWeb Anual e DeRE</td>
+              </tr>
+              <tr>
+                <td>Transação RFB (Editais 9 e 10)</td>
+                <td>30/12/2026</td>
+                <td>Prazo prorrogado para contencioso</td>
+              </tr>
+            </tbody>
+          </table>
           <div class="impact-box">
             <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Cruze os valores de incentivos declarados na DIRBI com os registros da EFD-Contribuições e ECF antes de 20/11 para evitar multas percentuais sobre a receita bruta.
+            Evite multas por atraso ainda hoje até 23h59 e antecipe o fechamento fiscal de dezembro por conta da estreia da <strong>DCTFWeb Anual</strong>, da <strong>DeRE</strong> e do recesso bancário de fim de ano.
           </div>
         </div>
-
-        <div class="item">
-          <div class="item-title">Vencimentos imediatos da Agenda Tributária <span class="badge badge-vigor">[EM VIGOR]</span></div>
-          <p>Nesta quinta-feira (<strong>19/11</strong>) vencem INSS sobre a folha, CPRB, IRRF mensal e Simples Doméstico; em <strong>23/11</strong> vence o PGDAS-D do Simples Nacional.</p>
-          <div class="impact-box">
-            <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Programe o fluxo de caixa de curto prazo para os DARFs previdenciários e retenções de 19/11, evitando encargos moratórios e bloqueio de CND.
-          </div>
-        </div>
-      </article>
+      </section>
 
       <!-- Pilar 3 -->
-      <article class="pillar-card">
+      <section class="pillar-card">
         <div class="pillar-header">
           <div class="pillar-num">Pilar 3</div>
           <h3>Normas Trabalhistas (CLT) &amp; Previdenciárias</h3>
         </div>
 
-        <div class="item">
-          <div class="item-title">STF: Pedido de destaque leva jornada (EC nº 141/2026) ao plenário presencial <span class="badge badge-judicial">[DECISÃO JUDICIAL]</span></div>
-          <p>O Ministro Luiz Fux pediu destaque nas ADIs 8.041 e 8.042, levando ao plenário presencial o julgamento sobre a transição da nova jornada (fim da escala 6x1), cuja primeira fase está prevista para <strong>16/12/2026</strong>.</p>
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> Prazo Final da 1ª Parcela do 13º Salário Encerra Hoje (30/11)
+          </div>
+          <p>
+            O TST reforçou que termina hoje (<span class="num">30/11/2026</span>) o prazo legal para crédito da 1ª parcela (adiantamento de <span class="num">50%</span>) do 13º salário aos empregados CLT, com incidência de FGTS na competência de novembro.
+          </p>
           <div class="impact-box">
             <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            A mudança de plenário traz incerteza sobre eventuais ajustes de prazo antes de 16/12, mas o RH deve manter os cenários de escala prontos para evitar passivo de horas extras.
+            O não pagamento até o fim do dia sujeita a empresa a multa administrativa por empregado e cobrança em fiscalização do MTE; confira também os reflexos de médias variáveis na folha.
           </div>
         </div>
 
-        <div class="item">
-          <div class="item-title">MTE: Nota Orientativa FGTS Digital nº 12/2026 e cruzamento CSJT/eSocial <span class="badge badge-vigor">[EM VIGOR]</span></div>
-          <p>A SIT publicou diretrizes sobre FGTS em processos trabalhistas (incluindo CCP/Ninter) via evento <strong>S-2500</strong>, alertando que pagamento direto ao empregado não quita o FGTS. Em paralelo, acordo MTE/CSJT amplia acesso da Justiça do Trabalho ao eSocial, Caged e FGTS Digital.</p>
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> Contagem Regressiva: Jornada de 42h (Decreto 13.173 e Portaria MTE 2.041/2026)
+          </div>
+          <p>
+            A transição da <strong>EC nº 141/2026</strong> começa em <span class="num">16/12/2026</span> com limite de <span class="num">42h</span> semanais, <strong>2 DSRs obrigatórios</strong> e divisor salarial <strong><span class="num">210</span></strong>. Pela liminar do STF (ADIs 8.041 e 8.042), sem acordo coletivo até <span class="num">15/12</span>, a empresa pode adotar 5x2 de até <span class="num">8h24/dia</span> sem hora extra pelos <span class="num">24</span> min diários.
+          </p>
           <div class="impact-box">
             <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Qualquer divergência entre folha, eSocial e ações trabalhistas será cruzada automaticamente pelos tribunais; revise acordos judiciais e guias no FGTS Digital.
+            A elevação do valor da hora trabalhada (divisor 220 → 210) encarece horas extras e adicionais em cerca de <span class="num">4,76%</span>; o RH precisa fechar escalas e negociações sindicais até 15/12.
           </div>
         </div>
-      </article>
+
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-judicial">[DECISÃO JUDICIAL]</span> STF Flexibiliza Liquidação de Pedidos na Inicial (ADI 6.002)
+          </div>
+          <p>
+            O Plenário do STF decidiu (25/11) que o reclamante pode indicar apenas uma <strong>estimativa</strong> de valor na petição inicial trabalhista quando não dispuser dos documentos necessários ao cálculo exato.
+          </p>
+        </div>
+      </section>
 
       <!-- Pilar 4 -->
-      <article class="pillar-card">
+      <section class="pillar-card">
         <div class="pillar-header">
           <div class="pillar-num">Pilar 4</div>
           <h3>Imposto de Renda &amp; Tributação da Pessoa Física</h3>
         </div>
 
-        <div class="item">
-          <div class="item-title">Congresso: Propostas de tributação progressiva de lucros e dividendos <span class="badge badge-pl">[PROJETO DE LEI]</span></div>
-          <p>Movimentações parlamentares registradas em 17/11/2026 propõem alíquotas progressivas sobre lucros e dividendos distribuídos a pessoas físicas, com teto sugerido de até 25% para altas rendas (em discussão legislativa, sem vigência imediata).</p>
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> Consulta Pública RFB sobre IRPF Mínimo e IRRF de 10% nos Dividendos
+          </div>
+          <p>
+            Segue aberta até <span class="num">09/12/2026</span> a consulta pública da Receita Federal sobre a minuta de IN que regulamenta a tributação mínima para altas rendas (rendimentos acima de R$ <span class="num">600 mil/ano</span>, alíquota progressiva de até <span class="num">10%</span> acima de R$ <span class="num">1,2 milhão</span>) e a retenção na fonte de <span class="num">10%</span> sobre lucros e dividendos acima de R$ <span class="num">50 mil/mês</span> por empresa pagadora (Lei nº 15.270/2025).
+          </p>
           <div class="impact-box">
             <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Embora ainda seja proposta em tramitação, sócios de empresas no Lucro Presumido ou Real devem acompanhar a pauta antes de definir políticas de distribuição de resultados para 2027.
+            Sócios que retirarem mais de R$ 50 mil no mesmo mês de dezembro por uma mesma empresa sofrem retenção de 10% de IRRF na fonte; organize o calendário de distribuição de lucros do fechamento anual.
           </div>
         </div>
 
-        <div class="item">
-          <div class="item-title">Agenda PF: Quotas do IRPF e obrigações de 30/11 <span class="badge badge-vigor">[EM VIGOR]</span></div>
-          <p>Sem alterações na tabela do IRPF nas últimas 24h. Seguem programados para <strong>30/11</strong> os vencimentos de quotas do IRPF, Carnê-Leão, Ganho de Capital e declarações DeCripto, DME e DOI.</p>
-          <div class="impact-box">
-            <div class="impact-box-title">Impacto Prático no Caixa e Operação</div>
-            Mantenha a conciliação de rendimentos do exterior, aluguéis e criptoativos em dia para evitar multa diária e retenção em malha fina.
+        <div class="news-item">
+          <div class="news-title">
+            <span class="badge badge-vigor">[EM VIGOR]</span> Vencimentos PF Hoje (30/11) e e-Financeira Versão 2.1.3
           </div>
+          <p>
+            Vencem hoje (<span class="num">30/11</span>) o <strong>Carnê-Leão</strong>, <strong>Ganho de Capital</strong> e quotas do IRPF/ITR. Para instituições e entidades obrigadas, segue vigente a versão <span class="num">2.1.3</span> do Manual da <strong>e-Financeira</strong> (ADE Cofis nº 17/2026) com novos certificados digitais de produção.
+          </p>
         </div>
-      </article>
-    </div>
+      </section>
+    </main>
 
-    <section class="checklist-card">
-      <h3>Checklist do Contador &amp; RH — Ações para Hoje (17/11/2026)</h3>
+    <!-- Rodapé Estratégico -->
+    <footer class="checklist-card">
+      <h3>Checklist do Contador &amp; RH — Ações Prioritárias de 30/11/2026</h3>
       <ul class="checklist-grid">
-        <li>Auditar benefícios fiscais (PERSE, REIDI, PAT etc.) antes de transmitir a <strong>DIRBI</strong> (prazo <strong>20/11</strong>), considerando a publicidade da Portaria RFB nº 745/2026.</li>
-        <li>Preparar o caixa e conferir guias de <strong>INSS/Folha, CPRB, IRRF e Simples Doméstico</strong> com vencimento em <strong>19/11</strong>.</li>
-        <li>Encaminhar à equipe de TI/ERP o repositório oficial da Calculadora da CBS (Portaria Cotec nº 342) para homologação.</li>
-        <li>Conferir protocolos de <strong>ICMS-ST</strong> revogados envolvendo SP e outros estados para evitar retenção indevida em notas interestaduais.</li>
-        <li>Validar acordos trabalhistas recentes à luz da <strong>Nota Orientativa FGTS Digital nº 12/2026</strong> e do evento <strong>S-2500</strong> no eSocial.</li>
-        <li>Acompanhar o julgamento presencial das ADIs da <strong>EC nº 141/2026</strong> no STF mantendo planos de contingência para 16/12/2026.</li>
+        <li><strong>Fiscal / RFB:</strong> Confirmar transmissão de DCTFWeb, DME, DOI, DeCripto e quitação de DARFs (IRPJ/CSLL, Carnê-Leão, Ganho de Capital) até 23h59 de hoje.</li>
+        <li><strong>Folha / RH:</strong> Validar compensação bancária da 1ª parcela do 13º salário hoje e fechar o plano de escala 5x2 (divisor <span class="num">210</span>) antes de <span class="num">15/12/2026</span>.</li>
+        <li><strong>Reforma Tributária:</strong> Mapear prestadores/locadores PF sujeitos ao novo código <strong>413-8</strong> (Coletor PFAE) e revisar receitas extras de condomínios.</li>
+        <li><strong>Sócios / Dividendos:</strong> Checar retiradas de dezembro para evitar retenção indesejada de <span class="num">10%</span> de IRRF acima de R$ <span class="num">50 mil/mês</span> por CNPJ.</li>
       </ul>
-    </section>
-
-    <p class="footer-meta">RADAR TRIBUTÁRIO, FISCAL E TRABALHISTA • Edição 17/11/2026 • Documento informativo — valide a aplicação específica com sua contabilidade.</p>
+      <p class="footer-meta">
+        Radar Tributário, Fiscal e Trabalhista • Edição de 30/11/2026 • Fontes oficiais: RFB, DOU, MTE, CONFAZ, STF, TST e Congresso Nacional.
+      </p>
+    </footer>
   </div>
 </body>
 </html>
